@@ -153,7 +153,7 @@
     if (p.youtube) links.push(`<a class="pill" href="${p.youtube}" target="_blank" rel="noopener">${I.youtube}Video</a>`);
     if (p.abstract) links.push(`<button class="pill" data-toggle="abs">${I.text}Abstract</button>`);
     if (p.bibtex) links.push(`<button class="pill" data-toggle="bib">${I.quote}BibTeX</button>`);
-    const venue = [p.venue, p.details, p.status === "published" ? p.year : ""].filter(Boolean).join(", ");
+    const venue = [p.venue, p.details, p.status === "published" && !String(p.details || "").includes(p.year) ? p.year : ""].filter(Boolean).join(", ");
     return `
       <article class="pub reveal" id="${p.id}" data-type="${p.type}" data-status="${p.status}" data-topic="${p.topic || ""}">
         <div class="pub-thumb" data-full="${p.image || ""}" data-cap="${esc(p.title)}">
